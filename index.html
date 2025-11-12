@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Piense y Hágase Rico - Recurso Interactivo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* --- ESTILOS MEJORADOS --- */
+
+body {
+  font-family: 'Poppins', sans-serif; /* Fuente limpia para el cuerpo */
+  margin: 0;
+  background: #f7f8fa;
+  color: #333;
+  scroll-behavior: smooth;
+  line-height: 1.6;
+}
+
+/* Tipografía formal para encabezados */
+h1, h2, h3, h4, h5, h6, header {
+  font-family: 'Lora', serif;
+  font-weight: 600;
+}
+
+header {
+  background: #0a143a; /* Azul marino sólido y formal */
+  color: white;
+  text-align: center;
+  padding: 2.5rem;
+  font-size: 2.2rem;
+  letter-spacing: 0.5px; /* Espaciado más clásico */
+}
+
+nav {
+  background: #111d5e; /* Un azul ligeramente más claro que el header */
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 0.5rem;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.nav-item {
+  color: white;
+  margin: 0.5rem 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.nav-item:hover,
+.nav-item.active {
+  background: #2a3e78; /* Azul de acento más sobrio */
+}
+
+main {
+  padding: 2rem;
+  max-width: 960px; /* Ancho máximo para legibilidad */
+  margin: 2rem auto; /* Centrado en la página */
+}
+section {
+  display: none;
+  animation: fadeIn 0.8s ease-in-out;
+}
+section.active {
+  display: block;
+}
+@keyframes fadeIn {
+  from {opacity:0; transform:translateY(10px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* Tarjetas */
+.card {
+  background: white;
+  border-radius: 12px;
+  padding: 1.5rem 2rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+  border: 1px solid #e9ecef;
+}
+
+/* Multimedia - Video Responsivo */
+iframe {
+  width: 100%;
+  aspect-ratio: 16 / 9; /* Mantiene la proporción 16:9 */
+  height: auto;
+  border-radius: 10px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  margin: 1rem 0;
+  border: none; /* Quitar borde por defecto */
+}
+
+/* Cuestionario */
+.quiz {
+  background: #fff;
+  border-radius: 12px;
+  padding: 2rem;
+  max-width: 700px;
+  margin: 2rem auto;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  border: 1px solid #e9ecef;
+}
+.quiz-question {
+  margin-bottom: 1.5rem;
+}
+.quiz-option {
+  display: block;
+  background: #e9ecef;
+  padding: 0.8rem 1rem;
+  border-radius: 6px;
+  margin: 0.5rem 0;
+  cursor: pointer;
+  transition: 0.2s;
+}
+.quiz-option:hover {background:#d6e0f0;}
+.quiz-option.selected {
+  background: #2a3e78; /* Color de acento sobrio */
+  color: white;
+}
+.quiz-result {
+  display:none;
+  font-weight:bold;
+  margin-top:0.5rem;
+}
+.quiz-result.correct {color:#008000;}
+.quiz-result.incorrect {color:#D32F2F;}
+
+/* Botones */
+button {
+  background: #2a3e78; /* Color de acento sobrio */
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+button:hover {
+  background: #0a143a; /* Azul marino oscuro al pasar el mouse */
+}
+
+/* Pie */
+footer {
+  background: #0a143a;
+  color: #aaa;
+  text-align: center;
+  padding: 2rem;
+  margin-top: 3rem;
+  font-size: 0.9rem;
+}
+</style>
+</head>
+<body>
+
+<header>Piense y Hágase Rico - Recurso Interactivo</header>
+
+<nav>
+  <div class="nav-item active" data-target="inicio">Inicio</div>
+  <div class="nav-item" data-target="principios">Principios Clave</div>
+  <div class="nav-item" data-target="videos">Videos</div>
+  <div class="nav-item" data-target="curiosidades">Curiosidades</div>
+  <div class="nav-item" data-target="quiz">Autoevaluación</div>
+</nav>
+
+<main>
+  <section id="inicio" class="active">
+    <div class="card">
+      <h2>Sobre el Libro</h2>
+      <p><strong>"Piense y Hágase Rico"</strong> (1937) de <em>Napoleon Hill</em> es una de las obras más influyentes del desarrollo personal y la educación financiera. Basado en más de 20 años de investigación, el autor sintetiza los secretos del éxito de 500 personas ricas y poderosas, como Henry Ford, Thomas Edison y Andrew Carnegie.</p>
+    </div>
+    <div class="card">
+      <h3>Propósito</h3>
+      <p>El libro enseña cómo transformar los pensamientos en riqueza y éxito personal mediante una combinación de deseo, fe, autosugestión y planificación organizada.</p>
+    </div>
+  </section>
+
+  <section id="principios">
+    <h2>Los 13 Principios del Éxito</h2>
+    <div class="card"><strong>1. Deseo:</strong> Todo logro comienza con un deseo ardiente por alcanzar un objetivo.</div>
+    <div class="card"><strong>2. Fe:</strong> La creencia en uno mismo y en el éxito es esencial.</div>
+    <div class="card"><strong>3. Autosugestión:</strong> Repetir afirmaciones positivas moldea la mente subconsciente.</div>
+    <div class="card"><strong>4. Conocimiento Especializado:</strong> Aprende lo necesario para avanzar en tu propósito.</div>
+    <div class="card"><strong>5. Imaginación:</strong> La fábrica donde se crean los planes.</div>
+    <div class="card"><strong>6. Planificación Organizada:</strong> Diseña un plan y ejecútalo con persistencia.</div>
+    <div class="card"><strong>7. Decisión:</strong> Evita la procrastinación; decide con firmeza.</div>
+    <div class="card"><strong>8. Persistencia:</strong> La fuerza que convierte el deseo en acción.</div>
+    <div class="card"><strong>9. El Poder del Grupo Maestro:</strong> Rodéate de personas que impulsen tu crecimiento.</div>
+    <div class="card"><strong>10. El Misterio de la Transmutación Sexual:</strong> Canaliza la energía hacia objetivos productivos.</div>
+    <div class="card"><strong>11. La Mente Subconsciente:</strong> Un puente entre el deseo y su realización.</div>
+    <div class="card"><strong>12. El Cerebro:</strong> Un transmisor de pensamientos e ideas.</div>
+    <div class="card"><strong>13. El Sexto Sentido:</strong> La intuición desarrollada que guía las decisiones.</div>
+  </section>
+
+  <section id="videos">
+    <h2>Videos Recomendados</h2>
+    <p>Explora videos explicativos sobre los principios del éxito según Napoleon Hill:</p>
+    
+    <iframe 
+      src="https://www.youtube.com/embed/lMLbE6-qswM" 
+      title="Video Explicativo de Piense y Hágase Rico" 
+      frameborder="0" 
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+      allowfullscreen>
+    </iframe>
+  </section>
+
+  <section id="curiosidades">
+    <h2>Curiosidades del Libro</h2>
+    <div class="card">
+      <ul>
+        <li>Napoleon Hill trabajó más de 20 años recopilando información de los hombres más exitosos de su época.</li>
+        <li>El libro vendió más de 100 millones de copias y ha sido traducido a más de 50 idiomas.</li>
+        <li>Inspiró movimientos modernos de motivación y emprendimiento.</li>
+        <li>El propio autor superó momentos de pobreza antes de publicar su obra.</li>
+        <li>El libro fue inspirado por el magnate Andrew Carnegie, quien retó a Hill a descubrir las leyes del éxito.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="quiz">
+    <h2>Autoevaluación: ¿Qué tanto aplicas los principios?</h2>
+    <div class="quiz">
+      <div class="quiz-question">
+        <p>1. ¿Cuál es el primer paso hacia la riqueza según Napoleon Hill?</p>
+        <div class="quiz-option" data-correct="true">El Deseo</div>
+        <div class="quiz-option" data-correct="false">El Conocimiento</div>
+        <div class="quiz-option" data-correct="false">La Fe</div>
+        <div class="quiz-result"></div>
+      </div>
+      <div class="quiz-question">
+        <p>2. ¿Qué significa "El poder del grupo maestro"?</p>
+        <div class="quiz-option" data-correct="true">Un grupo que comparte ideas y energía positiva</div>
+        <div class="quiz-option" data-correct="false">Un grupo religioso</div>
+        <div class="quiz-option" data-correct="false">Un equipo político</div>
+        <div class="quiz-result"></div>
+      </div>
+      <div class="quiz-question">
+        <p>3. ¿Cuál de los siguientes no es uno de los 13 principios?</p>
+        <div class="quiz-option" data-correct="false">Persistencia</div>
+        <div class="quiz-option" data-correct="false">Fe</div>
+        <div class="quiz-option" data-correct="true">Azar</div>
+        <div class="quiz-result"></div>
+      </div>
+      <button id="check-answers">Revisar respuestas</button>
+      <button id="reset-quiz">Reiniciar</button>
+    </div>
+  </section>
+</main>
+
+<footer>
+  ©️ 2025 Recurso Interactivo Educativo — Basado en "Piense y Hágase Rico" de Napoleon Hill
+</footer>
+
+<script>
+// El JavaScript no requería cambios, funciona perfectamente.
+// Navegación interactiva
+document.querySelectorAll('.nav-item').forEach(item => {
+  item.addEventListener('click', function() {
+    document.querySelectorAll('.nav-item').forEach(nav => nav.classList.remove('active'));
+    document.querySelectorAll('main section').forEach(sec => sec.classList.remove('active'));
+    this.classList.add('active');
+    const target = this.getAttribute('data-target');
+    document.getElementById(target).classList.add('active');
+    document.querySelector('main').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+// Quiz interactivo
+document.querySelectorAll('.quiz-option').forEach(option => {
+  option.addEventListener('click', function() {
+    const parent = this.closest('.quiz-question');
+    parent.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+    this.classList.add('selected');
+  });
+});
+
+document.getElementById('check-answers').addEventListener('click', function() {
+  document.querySelectorAll('.quiz-question').forEach(question => {
+    const selected = question.querySelector('.quiz-option.selected');
+    const result = question.querySelector('.quiz-result');
+    if (!selected) {
+      result.textContent = 'Selecciona una respuesta.';
+      result.className = 'quiz-result incorrect';
+      result.style.display = 'block';
+    } else if (selected.dataset.correct === 'true') {
+      result.textContent = '¡Correcto!';
+      result.className = 'quiz-result correct';
+      result.style.display = 'block';
+    } else {
+      result.textContent = 'Incorrecto.';
+      result.className = 'quiz-result incorrect';
+      result.style.display = 'block';
+    }
+  });
+});
+
+document.getElementById('reset-quiz').addEventListener('click', function() {
+  document.querySelectorAll('.quiz-option').forEach(opt => opt.classList.remove('selected'));
+  document.querySelectorAll('.quiz-result').forEach(res => res.style.display = 'none');
+});
+</script>
+</body>
+</html>
